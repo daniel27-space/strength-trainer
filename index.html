@@ -72,9 +72,9 @@ dialog::backdrop{background:#000a}label{display:block;margin:10px 0 4px;color:#9
 </form></dialog>
 
 <script>
-const KEY='strengthTracker.v1',REASONS=['MC','Ammo','Physio','Break','Other'];
+const KEY='strengthTracker.v1',REASONS=['MC','MO','Physio','Break','Other'];
 let S=load(),reason='MC',tmpSecs=[];
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sections)return s}catch(e){}return{platoon:4,sections:[{n:1,total:16},{n:2,total:15},{n:3,total:16},{n:4,total:15}],out:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sections){let moved=false;(s.out||[]).forEach(o=>{if(o&&String(o.reason||'').toLowerCase()==='ammo'){o.reason='mo';moved=true}});if(moved)localStorage.setItem(KEY,JSON.stringify(s));return s}}catch(e){}return{platoon:4,sections:[{n:1,total:16},{n:2,total:15},{n:3,total:16},{n:4,total:15}],out:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function secOf(id){return +String(id)[1]}
